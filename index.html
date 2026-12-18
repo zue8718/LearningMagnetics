@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5b3b91">
+<title>Khám phá thế giới từ trường | WebQuest Vật lí 12</title>
+<style>
+:root{
+  --purple-950:#241638;--purple-900:#34204f;--purple-800:#49306f;--purple-700:#5b3b91;
+  --purple-600:#7250ad;--purple-500:#8a6bc0;--purple-300:#c7b6e7;--purple-200:#ded3f2;
+  --purple-100:#eee8f8;--purple-50:#f7f4fc;--ink:#282333;--muted:#777184;
+  --line:#e9e4f0;--surface:#fff;--bg:#f7f6fa;--success:#287a60;--success-bg:#e8f5ef;
+  --shadow:0 12px 34px rgba(45,28,70,.08);--radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+button,a{font:inherit}
+a{color:var(--purple-700)}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1240px;margin:auto;padding:0 28px;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--purple-900);min-width:245px}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,var(--purple-600),var(--purple-900));display:grid;place-items:center;color:white;font-size:21px;box-shadow:0 7px 16px #5b3b9133}
+.brand strong{display:block;font-size:14px;letter-spacing:.08em}
+.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.04em}
+.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nav button{border:0;background:transparent;color:#6e6879;padding:10px 13px;border-radius:11px;font-size:13px;font-weight:650}
+.nav button:hover,.nav button.active{background:var(--purple-100);color:var(--purple-800)}
+.menu-toggle{display:none;border:1px solid var(--line);background:white;border-radius:11px;padding:9px 12px;color:var(--purple-800)}
+.container{max-width:1180px;margin:0 auto;padding:34px 26px 70px}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:48px 48px 42px;background:linear-gradient(115deg,#302044 0%,#51347d 55%,#8061b2 100%);color:white;box-shadow:var(--shadow)}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.13);border-radius:50%;pointer-events:none}
+.hero:before{width:420px;height:420px;right:-80px;top:-240px}
+.hero:after{width:300px;height:300px;right:80px;bottom:-250px}
+.hero-content{position:relative;z-index:1;max-width:760px}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#d8c9f0}
+.hero h1{font-size:clamp(30px,4.5vw,48px);line-height:1.14;letter-spacing:-.035em;margin:14px 0 15px}
+.hero p{max-width:690px;color:#eee7f8;font-size:15px;margin:0}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.25);background:#ffffff12;padding:7px 12px;border-radius:999px;font-size:12px;color:#f4effb}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:38px 0 17px}
+.section-head h2{margin:0;color:var(--purple-950);font-size:23px;letter-spacing:-.025em}
+.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.mini-label{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--purple-600)}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.course-card{border:1px solid var(--line);background:white;border-radius:18px;padding:20px;text-align:left;display:flex;flex-direction:column;min-height:190px;transition:.2s;box-shadow:0 4px 15px #28163b06}
+.course-card:hover{transform:translateY(-3px);border-color:var(--purple-300);box-shadow:var(--shadow)}
+.course-number{width:36px;height:36px;border-radius:12px;background:var(--purple-100);color:var(--purple-700);display:grid;place-items:center;font-weight:800;font-size:13px}
+.course-card h3{font-size:16px;line-height:1.35;margin:15px 0 7px;color:var(--purple-950)}
+.course-card p{font-size:12px;color:var(--muted);margin:0 0 15px}
+.course-card .card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;color:var(--purple-700);font-size:12px;font-weight:750}
+.course-card .arrow{font-size:18px}
+.notice{margin-top:18px;background:#fff;border:1px solid var(--purple-200);border-left:4px solid var(--purple-500);padding:14px 17px;border-radius:12px;color:#5f566d;font-size:13px}
+.notice strong{color:var(--purple-900)}
+.overview-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:18px}
+.info-panel{background:white;border:1px solid var(--line);border-radius:18px;padding:21px}
+.info-panel h3{margin:0 0 9px;color:var(--purple-900);font-size:15px}
+.info-panel p,.info-panel li{font-size:13px;color:#6e6879}
+.info-panel ul{padding-left:18px;margin:8px 0 0}
+.tag-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.tag{font-size:11px;background:var(--purple-50);color:var(--purple-700);border:1px solid var(--purple-200);border-radius:999px;padding:4px 9px;font-weight:700}
+.page{display:none}
+.page.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}
+.breadcrumb{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin-bottom:17px}
+.breadcrumb button{border:0;background:none;color:var(--purple-700);font-weight:750;padding:0}
+.lesson-hero{background:white;border:1px solid var(--line);border-radius:22px;padding:27px 30px;box-shadow:0 6px 22px #28163b05}
+.lesson-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lesson-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--purple-600);font-weight:850}
+.lesson-hero h1{font-size:clamp(24px,3vw,34px);line-height:1.22;letter-spacing:-.03em;color:var(--purple-950);margin:10px 0}
+.lesson-hero .lead{color:#6e6879;font-size:14px;max-width:850px;margin:0}
+.lesson-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.meta-chip{background:var(--purple-50);border:1px solid var(--purple-100);color:var(--purple-800);padding:6px 10px;border-radius:9px;font-size:11px;font-weight:700}
+.quest-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;margin-top:18px;align-items:start}
+.quest-main{min-width:0}
+.quest-side{position:sticky;top:94px;display:grid;gap:13px}
+.side-card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px}
+.side-card h3{font-size:13px;margin:0 0 12px;color:var(--purple-900)}
+.progress-track{height:7px;background:#eeeaf3;border-radius:20px;overflow:hidden;margin:9px 0 7px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--purple-500),var(--purple-800));border-radius:20px;transition:width .25s}
+.progress-text{font-size:11px;color:var(--muted)}
+.step-nav{display:grid;gap:5px}
+.step-nav button{display:flex;align-items:center;gap:9px;text-align:left;border:0;background:transparent;padding:8px;border-radius:9px;color:#6e6879;font-size:11px}
+.step-nav button:hover{background:var(--purple-50);color:var(--purple-800)}
+.step-nav button.current{background:var(--purple-100);color:var(--purple-900);font-weight:800}
+.step-nav button:disabled{opacity:.42;cursor:not-allowed}
+.step-dot{width:22px;height:22px;flex:0 0 22px;border-radius:50%;background:#eeeaf3;display:grid;place-items:center;font-size:10px;font-weight:800}
+.step-nav button.done .step-dot{background:var(--success-bg);color:var(--success)}
+.step-nav button.current .step-dot{background:var(--purple-700);color:white}
+.side-note{font-size:11px;color:var(--muted);line-height:1.5}
+.quest-intro{background:linear-gradient(135deg,#f4effb,#fff);border:1px solid var(--purple-200);border-radius:17px;padding:21px;margin-bottom:14px}
+.component-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple-600);font-weight:850}
+.quest-intro h2{margin:6px 0 8px;color:var(--purple-950);font-size:19px}
+.quest-intro p{font-size:13px;color:#665d73;margin:0}
+.question-box{margin-top:14px;background:white;border:1px solid var(--purple-200);border-radius:12px;padding:13px 15px}
+.question-box small{display:block;color:var(--purple-600);font-weight:800;font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+.question-box strong{display:block;color:var(--purple-900);font-size:15px;margin-top:3px}
+.task-card{background:white;border:1px solid var(--line);border-radius:17px;margin-bottom:13px;overflow:hidden}
+.task-head{padding:17px 19px 13px;display:flex;gap:13px;align-items:flex-start}
+.task-index{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:var(--purple-700);color:white;display:grid;place-items:center;font-weight:850;font-size:13px}
+.task-title{flex:1}
+.task-title .sub{font-size:10px;color:var(--purple-600);font-weight:850;text-transform:uppercase;letter-spacing:.1em}
+.task-title h3{margin:3px 0 0;color:var(--purple-950);font-size:16px;line-height:1.35}
+.task-body{padding:0 19px 18px 66px}
+.task-body p{font-size:13px;color:#655e70;margin:0 0 11px}
+.task-block{margin-top:12px;padding:12px 13px;border-radius:12px;background:#faf9fc;border:1px solid #f0edf4}
+.task-block h4{margin:0 0 7px;color:var(--purple-900);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.task-block p,.task-block li{font-size:12px;color:#6d6677;margin:0}
+.task-block ul{padding-left:17px;margin:0}
+.output{background:#f3eff9;border-color:#e4d9f2}
+.output h4{color:var(--purple-800)}
+.resource-links{display:flex;gap:7px;flex-wrap:wrap}
+.resource-links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid var(--purple-200);background:white;padding:7px 10px;border-radius:9px;font-size:11px;font-weight:750;color:var(--purple-800)}
+.resource-links a:hover{background:var(--purple-50)}
+.indicators{display:flex;gap:5px;flex-wrap:wrap}
+.indicators span{font-size:10px;padding:4px 7px;background:#f1eef5;border-radius:6px;color:#655b73;font-weight:750}
+.complete-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+.complete-btn{border:1px solid var(--purple-300);background:white;color:var(--purple-800);border-radius:9px;padding:8px 12px;font-size:11px;font-weight:800}
+.complete-btn:hover{background:var(--purple-50)}
+.complete-btn.done{background:var(--success-bg);border-color:#b9dfcf;color:var(--success)}
+.lock-note{font-size:10px;color:var(--muted)}
+.locked{opacity:.48;filter:grayscale(.25)}
+.locked .complete-btn{pointer-events:none}
+.bottom-actions{display:flex;justify-content:space-between;gap:10px;margin:17px 0 0}
+.action-btn{border:0;border-radius:10px;padding:10px 15px;font-size:12px;font-weight:800}
+.action-btn.primary{background:var(--purple-700);color:white}
+.action-btn.primary:hover{background:var(--purple-900)}
+.action-btn.secondary{background:white;border:1px solid var(--line);color:#6d6677}
+.evaluation-panel,.conclusion-panel{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;margin-top:14px}
+.evaluation-panel h3,.conclusion-panel h3{font-size:16px;color:var(--purple-950);margin:5px 0 8px}
+.evaluation-panel p,.conclusion-panel p{font-size:13px;color:#6e6879;margin:0}
+.eval-points{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.eval-points div{background:var(--purple-50);border:1px solid var(--purple-100);padding:10px;border-radius:10px;font-size:11px;color:#5e536f}
+.reflection{margin-top:13px}
+.reflection label{font-size:12px;font-weight:750;color:var(--purple-900);display:block;margin-bottom:7px}
+.reflection textarea{width:100%;min-height:85px;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;font-size:12px;resize:vertical}
+.reflection textarea:focus{outline:2px solid var(--purple-200);border-color:var(--purple-500)}
+.footer{margin-top:35px;padding:20px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#898393;font-size:11px}
+.empty-state{padding:35px;text-align:center;color:var(--muted)}
+@media(max-width:900px){.course-grid{grid-template-columns:repeat(2,1fr)}.quest-layout{grid-template-columns:1fr}.quest-side{position:static;grid-row:1}.step-nav{grid-template-columns:repeat(3,1fr)}.side-card.progress-card{display:none}}
+
+.rubric-intro{margin:12px 0 16px;padding:13px 15px;background:#f7f4fc;border:1px solid var(--purple-200);border-radius:12px;color:#655b72;font-size:12px}
+.rubric-legend{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.rubric-level{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:8px;background:#f7f6fa;border:1px solid var(--line);font-size:11px;color:#5f586b}
+.rubric-level b{color:var(--purple-800)}
+.rubric-list{display:grid;gap:12px;margin-top:14px}
+.rubric-item{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff}
+.rubric-item-head{padding:12px 14px;background:#faf9fc;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.rubric-code{flex:0 0 auto;background:var(--purple-100);color:var(--purple-800);font-size:11px;font-weight:850;padding:4px 7px;border-radius:7px}
+.rubric-item-head strong{font-size:13px;color:var(--purple-950)}
+.rubric-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.rubric-cell{padding:12px 14px;border-bottom:1px solid #f0edf4;border-right:1px solid #f0edf4}
+.rubric-cell:nth-child(2n){border-right:0}
+.rubric-cell:nth-last-child(-n+2){border-bottom:0}
+.rubric-cell b{display:block;font-size:11px;color:var(--purple-800);margin-bottom:4px}
+.rubric-cell p{font-size:12px;color:#625b6d;margin:0;line-height:1.55}
+@media(max-width:650px){.rubric-levels{grid-template-columns:1fr}.rubric-cell,.rubric-cell:nth-child(2n){border-right:0;border-bottom:1px solid #f0edf4}.rubric-cell:last-child{border-bottom:0}}
+@media(max-width:650px){.topbar-inner{padding:0 16px;min-height:66px}.brand{min-width:0}.brand strong{font-size:12px}.brand small{font-size:9px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:66px;left:0;right:0;background:white;border-bottom:1px solid var(--line);padding:10px 16px;box-shadow:var(--shadow);justify-content:flex-start}.nav.open{display:flex}.nav button{flex:1 1 42%;text-align:left}.container{padding:20px 15px 48px}.hero{padding:31px 23px;border-radius:21px}.course-grid{grid-template-columns:1fr}.course-card{min-height:155px}.overview-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.lesson-hero{padding:21px}.quest-layout{gap:12px}.step-nav{grid-template-columns:repeat(2,1fr)}.task-body{padding:0 15px 16px}.task-head{padding:15px 15px 12px}.eval-points{grid-template-columns:1fr}.footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#" onclick="showHome();return false">
+      <span class="brand-mark">⌁</span>
+      <span><strong>MAGNETIC FIELD</strong><small>WEBQUEST · VẬT LÍ 12</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">☰</button>
+    <nav class="nav" id="mainNav">
+      <button class="active" data-home="true" onclick="showHome()">Trang chủ</button>
+      <button onclick="scrollToCourses()">Các WebQuest</button>
+      <button onclick="showAbout()">Hướng dẫn học tập</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section id="homePage" class="page active">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">PHYSICS 12 · LEARNING THROUGH INQUIRY</div>
+        <h1>Khám phá thế giới<br>từ trường</h1>
+        <p>Hành trình tìm hiểu từ trường, lực từ và các hiện tượng điện từ thông qua những nhiệm vụ học tập có định hướng. Mỗi nhiệm vụ tạo ra một sản phẩm làm cơ sở cho nhiệm vụ tiếp theo và cho hoạt động học tập trên lớp.</p>
+        <div class="hero-meta">
+          <span class="pill">✦ 06 hành trình WebQuest</span>
+          <span class="pill">◈ Học tập theo nhiệm vụ</span>
+          <span class="pill">⌁ Vật lí 12 · Kết nối tri thức</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" id="courseSection">
+      <div><div class="mini-label">LEARNING PATH</div><h2>Các hành trình khám phá</h2><p>Chọn một chủ đề để bắt đầu chuỗi nhiệm vụ học tập.</p></div>
+    </div>
+    <div class="course-grid" id="courseGrid"></div>
+
+    <div class="overview-grid">
+      <div class="info-panel">
+        <h3>Học tập theo lộ trình nhiệm vụ</h3>
+        <p>Trong mỗi WebQuest, học sinh thực hiện lần lượt các nhiệm vụ. Hãy đọc yêu cầu, khai thác học liệu và hoàn thành sản phẩm trước khi chuyển sang nhiệm vụ tiếp theo. Sản phẩm của nhiệm vụ trước là cơ sở để tiếp tục hành trình.</p>
+        <ul>
+          <li>Đọc tình huống và xác định vấn đề cần giải quyết.</li>
+          <li>Thực hiện nhiệm vụ theo hướng dẫn và sử dụng nguồn học liệu.</li>
+          <li>Hoàn thành sản phẩm học tập được yêu cầu.</li>
+          <li>Đối chiếu, điều chỉnh và tổng hợp kết quả.</li>
+        </ul>
+      </div>
+      <div class="info-panel">
+        <h3>Các thành phần WebQuest</h3>
+        <p>Các thành phần WebQuest được tích hợp trong cùng một hành trình để em dễ theo dõi và thực hiện.</p>
+        <div class="tag-row">
+          <span class="tag">Introduction</span><span class="tag">Task</span><span class="tag">Process</span>
+          <span class="tag">Resources</span><span class="tag">Evaluation</span><span class="tag">Conclusion</span>
+        </div>
+        <p style="margin-top:13px">Nhiệm vụ và cách thực hiện được trình bày liền mạch; học liệu được đặt ngay cạnh hoạt động có liên quan.</p>
+      </div>
+    </div>
+    <div class="notice"><strong>Lưu ý:</strong> Trạng thái hoàn thành được lưu trên trình duyệt của thiết bị đang sử dụng. Đây là chức năng hỗ trợ theo dõi cá nhân, không thay thế việc nộp sản phẩm cho giáo viên.</div>
+  </section>
+
+  <section id="lessonPage" class="page">
+    <div class="breadcrumb"><button onclick="showHome()">Trang chủ</button><span>›</span><span id="crumbTitle">WebQuest</span></div>
+    <div id="lessonHeader"></div>
+    <div class="quest-layout">
+      <div class="quest-main">
+        <div id="introduction"></div>
+        <div id="tasks"></div>
+        <div id="evaluation"></div>
+        <div id="conclusion"></div>
+        <div class="bottom-actions">
+          <button class="action-btn secondary" onclick="showHome()">← Danh sách WebQuest</button>
+          <button class="action-btn primary" id="nextLessonBtn" onclick="goNextLesson()">WebQuest tiếp theo →</button>
+        </div>
+      </div>
+      <aside class="quest-side">
+        <div class="side-card progress-card">
+          <h3>Tiến trình nhiệm vụ</h3>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-text" id="progressText">0/0 nhiệm vụ hoàn thành</div>
+        </div>
+        <div class="side-card">
+          <h3>Hành trình của bài học</h3>
+          <div class="step-nav" id="stepNav"></div>
+          <p class="side-note" style="margin:11px 0 0">Sau khi hoàn thành sản phẩm, em có thể đánh dấu nhiệm vụ đã hoàn thành để theo dõi tiến độ cá nhân. Thao tác này không phải là nộp bài hoặc xác nhận kết quả đánh giá của giáo viên.</p>
+        </div>
+        <div class="side-card">
+          <h3>Thành phần tích hợp</h3>
+          <div class="tag-row" style="margin-top:0">
+            <span class="tag">Introduction</span><span class="tag">Task + Process</span><span class="tag">Resources</span><span class="tag">Evaluation</span><span class="tag">Conclusion</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="aboutPage" class="page">
+    <div class="lesson-hero">
+      <div class="lesson-kicker">LEARNING GUIDE</div>
+      <h1>Hướng dẫn học tập với WebQuest</h1>
+      <p class="lead">WebQuest tổ chức việc học thông qua các nhiệm vụ có vấn đề, nguồn học liệu được định hướng và sản phẩm học tập cụ thể.</p>
+    </div>
+    <div class="overview-grid">
+      <div class="info-panel"><h3>1. Bắt đầu từ vấn đề</h3><p>Đọc phần giới thiệu để nhận diện tình huống, xác định điều cần tìm hiểu và câu hỏi định hướng của bài học.</p></div>
+      <div class="info-panel"><h3>2. Thực hiện theo thứ tự</h3><p>Mỗi nhiệm vụ gồm yêu cầu, cách thực hiện, học liệu và sản phẩm. Hoàn thành nhiệm vụ hiện tại trước khi chuyển sang nhiệm vụ sau.</p></div>
+      <div class="info-panel"><h3>3. Khai thác học liệu có chọn lọc</h3><p>Sử dụng các nguồn được gợi ý để tìm thông tin cần thiết. Ghi lại dữ kiện, kết quả và nguồn tham khảo; không sao chép máy móc.</p></div>
+      <div class="info-panel"><h3>4. Hoàn thiện và tự kiểm tra</h3><p>Đối chiếu sản phẩm với yêu cầu nhiệm vụ, kiểm tra tính hợp lí về mặt vật lí và chuẩn bị kết quả để trao đổi trong giờ học.</p></div>
+    </div>
+    <div class="notice"><strong>Về tiêu chí đánh giá:</strong> Mỗi bài học có bảng tiêu chí và mô tả bốn mức độ để em biết yêu cầu cần đạt, tự đối chiếu sản phẩm và điều chỉnh trước khi nộp cho giáo viên.</div>
+    <div class="bottom-actions"><button class="action-btn primary" onclick="showHome()">← Trở về trang chủ</button></div>
+  </section>
+
+  <footer class="footer"><span>WEBQUEST · KHÁM PHÁ THẾ GIỚI TỪ TRƯỜNG</span><span>Sản phẩm học tập hỗ trợ dạy học Vật lí 12</span></footer>
+</main>
+
+<script>
+const lessons = [
+{
+ id:"tu-truong", number:"01", title:"Từ trường", short:"Tìm hiểu tương tác từ, từ trường, vectơ cảm ứng từ và đường sức từ.",
+ knowledge:"Từ trường · Đường sức từ",
+ question:"Từ trường được nhận biết và biểu diễn như thế nào?",
+ intro:"Nam châm có thể tác dụng lực lên nam châm khác; dòng điện cũng có thể gây ra tác dụng từ. Những biểu hiện đó gợi ra câu hỏi: môi trường vật chất nào gắn với các tương tác từ, và làm thế nào để mô tả môi trường ấy? Trong hành trình này, em tìm hiểu tương tác từ, khái niệm từ trường, vectơ cảm ứng từ và đường sức từ. Kết quả tìm hiểu sẽ được sử dụng trong hoạt động thí nghiệm với nam châm, kim nam châm và mạt sắt trên lớp.",
+ indicators:["N1.1","N1.3","N3.2","N3.3","N4.2"],
+ tasks:[
+  {title:"Khám phá biểu hiện của tương tác từ",desc:"Tìm hiểu các biểu hiện tương tác giữa nam châm với nam châm và giữa nam châm với dòng điện. Từ những biểu hiện đó, xác định vấn đề cần giải thích: vì sao các vật có thể tác dụng lực từ lên nhau khi không tiếp xúc trực tiếp?",steps:["Quan sát hình ảnh hoặc video minh họa các tương tác từ được cung cấp trong học liệu.","Ghi lại các vật tham gia tương tác, biểu hiện lực và những điểm giống/khác nhau giữa các trường hợp.","Phát biểu câu hỏi hoặc vấn đề cần tìm hiểu về từ trường."],output:"Bản ghi ngắn mô tả các biểu hiện tương tác từ và câu hỏi định hướng cần giải quyết.",indicators:["N1.1","N1.3"],resources:[["Tìm video về tương tác từ","https://www.youtube.com/results?search_query=t%C6%B0%C6%A1ng+t%C3%A1c+t%E1%BB%AB+nam+ch%C3%A2m+d%C3%B2ng+%C4%91i%E1%BB%87n"],["Tìm học liệu về từ trường","https://www.google.com/search?q=t%E1%BB%AB+tr%C6%B0%E1%BB%9Dng+V%E1%BA%ADt+l%C3%AD+12+K%E1%BA%BFt+n%E1%BB%91i+tri+th%E1%BB%A9c"]]},
+  {title:"Tìm hiểu từ trường và vectơ cảm ứng từ",desc:"Khai thác học liệu để làm rõ khái niệm từ trường, biểu hiện của từ trường và ý nghĩa của vectơ cảm ứng từ trong việc mô tả từ trường tại một điểm.",steps:["Đọc nội dung liên quan trong SGK và học liệu được gợi ý.","Tóm tắt từ trường là gì, từ trường tồn tại ở đâu và được nhận biết thông qua biểu hiện nào.","Tìm hiểu vai trò của vectơ cảm ứng từ khi mô tả từ trường tại một điểm; ghi lại những đặc điểm cần lưu ý."],output:"Bản tổng hợp kiến thức về tương tác từ, khái niệm từ trường và vectơ cảm ứng từ.",indicators:["N3.3"],resources:[["Tra cứu nội dung SGK và bài học","https://www.google.com/search?q=kh%C3%A1i+ni%E1%BB%87m+t%E1%BB%AB+tr%C6%B0%E1%BB%9Dng+vect%C6%A1+c%E1%BA%A3m+%E1%BB%A9ng+t%E1%BB%AB+V%E1%BA%ADt+l%C3%AD+12"]]},
+  {title:"Khám phá và biểu diễn đường sức từ",desc:"Tìm hiểu cách biểu diễn từ trường bằng đường sức từ, chú ý chiều và hình dạng đường sức từ trong một số trường hợp quen thuộc.",steps:["Khai thác hình ảnh hoặc video về từ phổ và đường sức từ của nam châm.","Quan sát cách sắp xếp của mạt sắt và hướng của kim nam châm trong các hình minh họa.","Vẽ hoặc hoàn thiện hình biểu diễn đường sức từ; ghi nhận xét về chiều và hình dạng đường sức từ.","Kiểm tra sự phù hợp giữa hình biểu diễn với thông tin đã tìm hiểu."],output:"Hình ảnh đường sức từ kèm bản nhận xét về chiều và hình dạng đường sức từ. Sản phẩm này được sử dụng làm cơ sở cho thí nghiệm trên lớp.",indicators:["N3.2","N3.3","N4.2"],resources:[["Tìm hình ảnh từ phổ và đường sức từ","https://www.google.com/search?tbm=isch&q=t%E1%BB%AB+ph%E1%BB%95+%C4%91%C6%B0%E1%BB%9Dng+s%E1%BB%A9c+t%E1%BB%AB+nam+ch%C3%A2m"],["Tìm mô phỏng đường sức từ","https://phet.colorado.edu/vi/simulations/filter?subjects=physics&type=html"]]}
+ ],
+ evaluation:["Mức độ chính xác của nội dung tổng hợp về tương tác từ và từ trường.","Sự phù hợp của hình biểu diễn đường sức từ với kiến thức đã tìm hiểu.","Khả năng giải thích và đối chiếu kết quả với học liệu."],
+ conclusion:"Sau khi hoàn thành các nhiệm vụ, em đã có cơ sở để nhận biết từ trường, mô tả từ trường bằng vectơ cảm ứng từ và biểu diễn bằng đường sức từ. Hãy mang bản tổng hợp và hình đường sức từ đến lớp để đối chiếu với thí nghiệm sử dụng nam châm, kim nam châm và mạt sắt."
+},
+{
+ id:"luc-tu",number:"02",title:"Lực từ tác dụng lên dây dẫn mang dòng điện – Cảm ứng từ",short:"Khảo sát tác dụng của từ trường lên dòng điện và đề xuất phương án xác định cảm ứng từ.",
+ knowledge:"Lực từ · Biểu thức lực từ · Cảm ứng từ · Cân dòng điện",
+ question:"Những yếu tố nào ảnh hưởng đến lực từ tác dụng lên dây dẫn mang dòng điện và có thể xác định cảm ứng từ bằng cách nào?",
+ intro:"Khi một đoạn dây dẫn mang dòng điện được đặt trong từ trường, dây dẫn có thể chịu tác dụng của lực từ. Độ lớn và hướng của lực từ phụ thuộc vào những yếu tố nào? Có thể dựa vào tác dụng này để xác định độ lớn cảm ứng từ hay không? Em sẽ tìm hiểu hiện tượng, hình thành dự đoán và chuẩn bị phương án khảo sát để thực hiện, kiểm chứng trong giờ học.",
+ indicators:["N1.1","N2.1","N2.2","N3.1","N3.2","N3.3","N4.1","N4.2","N4.3"],
+ tasks:[
+  {title:"Khám phá lực từ tác dụng lên dây dẫn mang dòng điện",desc:"Tìm hiểu hiện tượng lực từ tác dụng lên đoạn dây dẫn mang dòng điện đặt trong từ trường; xác định những đại lượng có thể liên quan đến độ lớn lực từ.",steps:["Quan sát hình ảnh/video hoặc mô tả thí nghiệm dây dẫn mang dòng điện đặt trong từ trường.","Xác định các đại lượng có thể thay đổi trong tình huống: cường độ dòng điện, chiều dài đoạn dây trong từ trường, độ lớn cảm ứng từ và góc giữa dây dẫn với từ trường.","Phát biểu vấn đề cần khảo sát về độ lớn và hướng của lực từ."],output:"Bản ghi mô tả hiện tượng, vấn đề cần giải quyết và các đại lượng liên quan.",indicators:["N1.1","N2.1"],resources:[["Tìm video lực từ lên dây dẫn","https://www.youtube.com/results?search_query=l%E1%BB%B1c+t%E1%BB%AB+t%C3%A1c+d%E1%BB%A5ng+l%C3%AAn+d%C3%A2y+d%E1%BA%ABn+mang+d%C3%B2ng+%C4%91i%E1%BB%87n"],["Tra cứu bài học lực từ","https://www.google.com/search?q=l%E1%BB%B1c+t%E1%BB%AB+d%C3%A2y+d%E1%BA%ABn+mang+d%C3%B2ng+%C4%91i%E1%BB%87n+V%E1%BA%ADt+l%C3%AD+12"]]},
+  {title:"Tìm hiểu các yếu tố ảnh hưởng đến lực từ",desc:"Từ kiến thức và học liệu, đề xuất dự đoán về mối quan hệ giữa độ lớn lực từ với các đại lượng đã nhận diện.",steps:["Lần lượt xét sự thay đổi của từng đại lượng trong khi giữ các yếu tố khác không đổi.","Ghi dự đoán về ảnh hưởng của cường độ dòng điện, chiều dài đoạn dây, cảm ứng từ và góc đặt dây dẫn.","Nêu căn cứ cho từng dự đoán; phân biệt dự đoán với kết quả đã được kiểm chứng."],output:"Bản tổng hợp các yếu tố ảnh hưởng đến lực từ và dự đoán mối quan hệ giữa các đại lượng.",indicators:["N2.1","N2.2","N3.3"],resources:[["Tìm học liệu về biểu thức lực từ","https://www.google.com/search?q=bi%E1%BB%83u+th%E1%BB%A9c+l%E1%BB%B1c+t%E1%BB%AB+F%3DBIl+sin+alpha"]]},
+  {title:"Đề xuất phương án đo cảm ứng từ",desc:"Tìm hiểu nguyên tắc đo cảm ứng từ bằng cân “dòng điện” và đề xuất phương án có thể thực hiện trong điều kiện thí nghiệm.",steps:["Tìm hiểu cấu tạo, nguyên tắc hoạt động của cân “dòng điện” hoặc phương pháp đo được giới thiệu trong học liệu.","Xác định đại lượng cần đo, đại lượng cần biết và mối liên hệ vật lí có thể sử dụng.","Đề xuất trình tự tiến hành, cách thu thập số liệu và cách xác định cảm ứng từ.","Dự kiến những yếu tố có thể ảnh hưởng đến kết quả và cách kiểm tra tính hợp lí."],output:"Phương án đề xuất để đo độ lớn cảm ứng từ, gồm mục đích, dụng cụ hoặc dữ liệu cần có, trình tự thực hiện và cách xử lí kết quả.",indicators:["N2.2","N3.1","N3.2","N4.1","N4.2","N4.3"],resources:[["Tìm thí nghiệm cân “dòng điện”","https://www.google.com/search?q=th%C3%AD+nghi%E1%BB%87m+%C4%91o+c%E1%BA%A3m+%E1%BB%A9ng+t%E1%BB%AB+b%E1%BA%B1ng+c%C3%A2n+d%C3%B2ng+%C4%91i%E1%BB%87n"],["Tìm hiểu đơn vị tesla","https://www.google.com/search?q=%C4%91%C6%A1n+v%E1%BB%8B+tesla+c%E1%BA%A3m+%E1%BB%A9ng+t%E1%BB%AB"]]}
+ ],
+ evaluation:["Dự đoán có căn cứ về các yếu tố ảnh hưởng đến lực từ.","Phương án khảo sát cảm ứng từ có trình tự và phù hợp với điều kiện thí nghiệm.","Khả năng xác định dữ liệu cần thu thập và dự kiến cách xử lí, kiểm tra kết quả."],
+ conclusion:"Các dự đoán và phương án khảo sát là cơ sở để em tham gia thí nghiệm trên lớp, xác định chiều lực từ, phân tích kết quả và thực hành đo độ lớn cảm ứng từ bằng cân “dòng điện”. Sau hoạt động trên lớp, em cần đối chiếu kết quả thực nghiệm với dự đoán ban đầu."
+},
+{
+ id:"tu-thong",number:"03",title:"Từ thông – Hiện tượng cảm ứng điện từ",short:"Tìm hiểu từ thông, các yếu tố ảnh hưởng và điều kiện xuất hiện dòng điện cảm ứng.",
+ knowledge:"Từ thông · Cảm ứng điện từ · Định luật Faraday và Lenz",
+ question:"Khi nào từ thông qua một mạch kín biến thiên và dòng điện cảm ứng xuất hiện như thế nào?",
+ intro:"Trong một số tình huống, sự thay đổi vị trí tương đối giữa nam châm và cuộn dây có thể làm xuất hiện dòng điện trong mạch. Để giải thích hiện tượng này, cần tìm hiểu đại lượng từ thông, những yếu tố ảnh hưởng đến từ thông và điều kiện xuất hiện dòng điện cảm ứng. Những dự đoán của em sẽ được kiểm tra thông qua thí nghiệm trên lớp.",
+ indicators:["N1.1","N1.2","N1.3","N2.1","N2.2","N3.1","N3.2","N3.3","N4.1","N4.2","N4.3"],
+ tasks:[
+  {title:"Tìm hiểu khái niệm từ thông",desc:"Khai thác học liệu để xác định ý nghĩa của từ thông, biểu thức và đơn vị đo; nhận diện các yếu tố ảnh hưởng đến từ thông qua một diện tích xác định.",steps:["Đọc nội dung về từ thông trong SGK và học liệu được gợi ý.","Ghi lại biểu thức từ thông, ý nghĩa các đại lượng và đơn vị weber.","Phân tích ảnh hưởng của cảm ứng từ, diện tích mặt và góc định hướng đến từ thông."],output:"Sơ đồ tổng hợp khái niệm, biểu thức và các yếu tố ảnh hưởng đến từ thông.",indicators:["N1.1","N1.2","N2.1","N3.3"],resources:[["Tra cứu từ thông và biểu thức","https://www.google.com/search?q=t%E1%BB%AB+th%C3%B4ng+phi+BS+cos+alpha+V%E1%BA%ADt+l%C3%AD+12"]]},
+  {title:"Khám phá điều kiện xuất hiện dòng điện cảm ứng",desc:"Tìm hiểu các tình huống làm thay đổi từ thông qua mạch kín và dự đoán khi nào xuất hiện dòng điện cảm ứng.",steps:["Quan sát các tình huống nam châm chuyển động tương đối với cuộn dây hoặc từ trường qua mạch thay đổi.","Xác định đại lượng nào làm từ thông qua mạch kín biến thiên trong từng tình huống.","Đưa ra dự đoán về sự xuất hiện hoặc không xuất hiện dòng điện cảm ứng; nêu căn cứ."],output:"Bản dự đoán về điều kiện xuất hiện dòng điện cảm ứng trong một số trường hợp.",indicators:["N1.3","N2.1","N2.2","N3.1"],resources:[["Mô phỏng định luật Faraday","https://phet.colorado.edu/en/simulations/faradays-law"],["Tìm video hiện tượng cảm ứng điện từ","https://www.youtube.com/results?search_query=th%C3%AD+nghi%E1%BB%87m+hi%E1%BB%87n+t%C6%B0%E1%BB%A3ng+c%E1%BA%A3m+%E1%BB%A9ng+%C4%91i%E1%BB%87n+t%E1%BB%AB"]]},
+  {title:"Dự đoán chiều dòng điện cảm ứng và tìm hiểu các định luật",desc:"Từ những tình huống biến thiên từ thông, dự đoán chiều dòng điện cảm ứng; tìm hiểu vai trò của định luật Lenz và định luật Faraday trong mô tả hiện tượng.",steps:["Xem xét chiều biến thiên từ thông trong từng tình huống được cung cấp.","Đưa ra dự đoán về chiều dòng điện cảm ứng và ghi rõ căn cứ suy luận.","Tìm hiểu nội dung định luật Lenz và định luật Faraday; đối chiếu với dự đoán.","Ghi lại những điểm cần kiểm chứng trong thí nghiệm trên lớp."],output:"Bản dự đoán về sự xuất hiện và chiều dòng điện cảm ứng trong một số trường hợp, kèm căn cứ giải thích.",indicators:["N2.1","N3.2","N3.3","N4.1","N4.2","N4.3"],resources:[["Tra cứu định luật Faraday và Lenz","https://www.google.com/search?q=%C4%91%E1%BB%8Bnh+lu%E1%BA%ADt+Faraday+Lenz+c%E1%BA%A3m+%E1%BB%A9ng+%C4%91i%E1%BB%87n+t%E1%BB%AB"]]}
+ ],
+ evaluation:["Sơ đồ thể hiện đúng khái niệm, biểu thức và các yếu tố ảnh hưởng đến từ thông.","Dự đoán phù hợp về điều kiện xuất hiện dòng điện cảm ứng.","Lập luận về chiều dòng điện cảm ứng có căn cứ vật lí và có thể đối chiếu bằng thí nghiệm."],
+ conclusion:"Sơ đồ từ thông và các dự đoán về dòng điện cảm ứng là cơ sở để em tiến hành thí nghiệm, khảo sát chiều dòng điện cảm ứng và thảo luận về định luật Lenz, định luật Faraday trong giờ học."
+},
+{
+ id:"may-phat-dien",number:"04",title:"Máy phát điện xoay chiều",short:"Tìm hiểu nguyên tắc tạo ra dòng điện xoay chiều, cấu tạo và nguyên lí máy phát điện.",
+ knowledge:"Dòng điện xoay chiều · Máy phát điện · Đại lượng đặc trưng",
+ question:"Máy phát điện xoay chiều tạo ra dòng điện như thế nào và gồm những bộ phận chính nào?",
+ intro:"Dòng điện xoay chiều được sử dụng rộng rãi trong đời sống và sản xuất. Một thiết bị quan trọng tạo ra dòng điện này là máy phát điện xoay chiều. Trong WebQuest, em tìm hiểu nguyên tắc tạo ra dòng điện xoay chiều, cấu tạo và nguyên lí hoạt động của máy phát điện; đồng thời chuẩn bị nội dung để quan sát mô hình hoặc mô phỏng và trao đổi trên lớp.",
+ indicators:["N1.1","N1.3","N2.1","N2.2","N3.1","N3.2","N3.3","N4.1","N4.2","N4.3"],
+ tasks:[
+  {title:"Tìm hiểu nguyên tắc tạo ra dòng điện xoay chiều",desc:"Khai thác học liệu để giải thích mối liên hệ giữa hiện tượng cảm ứng điện từ và sự tạo thành dòng điện xoay chiều.",steps:["Tìm hiểu tình huống cuộn dây hoặc nam châm chuyển động tương đối để từ thông qua cuộn dây biến thiên.","Mô tả sự biến thiên từ thông và liên hệ với sự xuất hiện dòng điện cảm ứng.","Giải thích vì sao trong điều kiện thích hợp dòng điện cảm ứng có chiều luân phiên thay đổi."],output:"Bản giải thích nguyên tắc tạo ra dòng điện xoay chiều.",indicators:["N1.1","N1.3","N2.1","N3.3"],resources:[["Tìm video nguyên tắc máy phát điện xoay chiều","https://www.youtube.com/results?search_query=nguy%C3%AAn+t%E1%BA%AFc+m%C3%A1y+ph%C3%A1t+%C4%91i%E1%BB%87n+xoay+chi%E1%BB%81u"],["Tra cứu dòng điện xoay chiều","https://www.google.com/search?q=d%C3%B2ng+%C4%91i%E1%BB%87n+xoay+chi%E1%BB%81u+V%E1%BA%ADt+l%C3%AD+12"]]},
+  {title:"Khám phá cấu tạo và nguyên lí hoạt động",desc:"Tìm hiểu các bộ phận chính của máy phát điện xoay chiều và vai trò của chúng trong quá trình tạo ra dòng điện.",steps:["Quan sát sơ đồ, hình ảnh hoặc mô hình máy phát điện xoay chiều.","Nhận diện các bộ phận chính được thể hiện trong học liệu và mô tả vai trò của chúng.","Dùng sơ đồ để diễn giải quá trình máy phát điện hoạt động và tạo ra dòng điện xoay chiều."],output:"Sơ đồ cấu tạo máy phát điện xoay chiều có chú thích các bộ phận chính và bản mô tả ngắn nguyên lí hoạt động.",indicators:["N2.1","N3.1","N3.2","N3.3"],resources:[["Tìm sơ đồ cấu tạo máy phát điện","https://www.google.com/search?tbm=isch&q=s%C6%A1+%C4%91%E1%BB%93+c%E1%BA%A5u+t%E1%BA%A1o+m%C3%A1y+ph%C3%A1t+%C4%91i%E1%BB%87n+xoay+chi%E1%BB%81u"]]},
+  {title:"Chuẩn bị tìm hiểu các đại lượng đặc trưng",desc:"Tìm hiểu các đại lượng đặc trưng của dòng điện xoay chiều để chuẩn bị cho hoạt động phân tích biểu thức và quan sát mô hình trên lớp.",steps:["Tìm hiểu các khái niệm chu kì, tần số, giá trị cực đại và giá trị hiệu dụng.","Ghi lại ý nghĩa của từng đại lượng và đơn vị tương ứng.","Chuẩn bị câu hỏi hoặc điểm chưa rõ để trao đổi khi phân tích mô hình và biểu thức dòng điện xoay chiều trên lớp."],output:"Bảng ghi chú ngắn về chu kì, tần số, giá trị cực đại và giá trị hiệu dụng.",indicators:["N2.1","N3.3","N4.2"],resources:[["Tra cứu đại lượng dòng điện xoay chiều","https://www.google.com/search?q=chu+k%C3%AC+t%E1%BA%A7n+s%E1%BB%91+gi%C3%A1+tr%E1%BB%8B+c%E1%BB%B1c+%C4%91%E1%BA%A1i+hi%E1%BB%87u+d%E1%BB%A5ng"]]}
+ ],
+ evaluation:["Giải thích đúng nguyên tắc tạo ra dòng điện xoay chiều.","Sơ đồ thể hiện được cấu tạo và vai trò các bộ phận chính.","Thông tin về các đại lượng đặc trưng chính xác và có thể sử dụng trong trao đổi trên lớp."],
+ conclusion:"Bản giải thích và sơ đồ cấu tạo là cơ sở để em quan sát mô hình hoặc mô phỏng, thảo luận nguyên lí hoạt động và phân tích biểu thức dòng điện xoay chiều trong giờ học."
+},
+{
+ id:"ung-dung",number:"05",title:"Ứng dụng hiện tượng cảm ứng điện từ",short:"Tìm hiểu cấu tạo và nguyên lí hoạt động của một thiết bị ứng dụng cảm ứng điện từ.",
+ knowledge:"Ứng dụng cảm ứng điện từ trong đời sống",
+ question:"Hiện tượng cảm ứng điện từ được vận dụng như thế nào trong các thiết bị quen thuộc?",
+ intro:"Hiện tượng cảm ứng điện từ không chỉ xuất hiện trong thí nghiệm mà còn được ứng dụng trong nhiều thiết bị. Máy biến áp, đàn ghi-ta điện, bếp từ và sạc không dây là những ví dụ có thể tìm hiểu. Em sẽ lựa chọn một thiết bị, khai thác thông tin về cấu tạo và nguyên lí hoạt động, sau đó chuẩn bị nội dung để trình bày và trao đổi trên lớp.",
+ indicators:["N1.1","N1.2","N1.3","N2.1","N2.2","N3.1","N3.2","N3.3","N4.1","N4.2","N4.3"],
+ tasks:[
+  {title:"Lựa chọn thiết bị và xác định vấn đề tìm hiểu",desc:"Tìm hiểu một số ứng dụng của hiện tượng cảm ứng điện từ và lựa chọn một thiết bị phù hợp để nghiên cứu.",steps:["Khảo sát các gợi ý: máy biến áp, đàn ghi-ta điện, bếp từ hoặc sạc không dây.","Chọn một thiết bị mà em quan tâm và xác định câu hỏi cần tìm hiểu về cấu tạo, nguyên lí hoạt động.","Nêu lí do lựa chọn và xác định thông tin cần thu thập."],output:"Tên thiết bị được lựa chọn và danh sách câu hỏi/thông tin cần tìm hiểu.",indicators:["N1.1","N1.2","N1.3","N2.2"],resources:[["Tìm hiểu ứng dụng cảm ứng điện từ","https://www.google.com/search?q=%E1%BB%A9ng+d%E1%BB%A5ng+hi%E1%BB%87n+t%C6%B0%E1%BB%A3ng+c%E1%BA%A3m+%E1%BB%A9ng+%C4%91i%E1%BB%87n+t%E1%BB%AB"],["Tìm video về các thiết bị ứng dụng","https://www.youtube.com/results?search_query=%E1%BB%A9ng+d%E1%BB%A5ng+c%E1%BA%A3m+%E1%BB%A9ng+%C4%91i%E1%BB%87n+t%E1%BB%AB"]]},
+  {title:"Tìm hiểu cấu tạo và nguyên lí hoạt động",desc:"Khai thác các nguồn học liệu để xác định bộ phận chính, vai trò của từng bộ phận và cách hiện tượng cảm ứng điện từ được vận dụng trong thiết bị đã chọn.",steps:["Tìm sơ đồ cấu tạo, hình ảnh hoặc video mô tả thiết bị.","Xác định các bộ phận liên quan trực tiếp đến quá trình cảm ứng điện từ.","Mô tả quá trình hoạt động theo trình tự; chỉ rõ vị trí hoặc vai trò của từ trường, từ thông biến thiên và dòng điện cảm ứng khi phù hợp với thiết bị.","Đối chiếu thông tin từ các nguồn để hạn chế nhầm lẫn."],output:"Bản tìm hiểu về cấu tạo và nguyên lí hoạt động của thiết bị đã lựa chọn.",indicators:["N2.1","N3.1","N3.2","N3.3","N4.2"],resources:[["Tra cứu cấu tạo và nguyên lí thiết bị","https://www.google.com/search?q=c%E1%BA%A5u+t%E1%BA%A1o+nguy%C3%AAn+l%C3%AD+ho%E1%BA%A1t+%C4%91%E1%BB%99ng+thi%E1%BA%BFt+b%E1%BB%8B+c%E1%BA%A3m+%E1%BB%A9ng+%C4%91i%E1%BB%87n+t%E1%BB%AB"]]},
+  {title:"Hoàn thiện nội dung trình bày",desc:"Sắp xếp kết quả tìm hiểu thành một bản trình bày ngắn, tập trung vào mối liên hệ giữa cấu tạo, nguyên lí hoạt động và kiến thức vật lí.",steps:["Chọn hình ảnh hoặc sơ đồ cần thiết để minh họa thiết bị.","Sắp xếp nội dung theo trình tự: giới thiệu thiết bị – cấu tạo – nguyên lí hoạt động – vai trò của cảm ứng điện từ.","Kiểm tra tính chính xác của thuật ngữ và giải thích vật lí; ghi nguồn học liệu đã sử dụng.","Chuẩn bị nội dung để trình bày và trả lời câu hỏi trao đổi trên lớp."],output:"Bản tìm hiểu hoàn chỉnh về cấu tạo và nguyên lí hoạt động của một thiết bị ứng dụng hiện tượng cảm ứng điện từ do học sinh lựa chọn.",indicators:["N3.3","N4.1","N4.2","N4.3"],resources:[["Tìm hình ảnh minh họa thiết bị","https://www.google.com/search?tbm=isch&q=%E1%BB%A9ng+d%E1%BB%A5ng+c%E1%BA%A3m+%E1%BB%A9ng+%C4%91i%E1%BB%87n+t%E1%BB%AB"]]}
+ ],
+ evaluation:["Thiết bị lựa chọn phù hợp với chủ đề ứng dụng cảm ứng điện từ.","Thông tin về cấu tạo và nguyên lí hoạt động có căn cứ, chính xác.","Bản trình bày làm rõ được mối liên hệ giữa kiến thức vật lí và hoạt động của thiết bị."],
+ conclusion:"Bản tìm hiểu là cơ sở để em trình bày, trao đổi và giải thích nguyên lí vật lí của thiết bị trên lớp. Qua phần trao đổi, hãy tiếp tục điều chỉnh cách giải thích nếu phát hiện thông tin chưa chính xác hoặc còn thiếu."
+},
+{
+ id:"dien-tu-truong",number:"06",title:"Điện từ trường – Mô hình sóng điện từ",short:"Tìm hiểu mối liên hệ giữa điện trường biến thiên, từ trường biến thiên và sự lan truyền sóng điện từ.",
+ knowledge:"Điện từ trường · Mô hình sóng điện từ",
+ question:"Điện trường biến thiên và từ trường biến thiên liên hệ với nhau như thế nào trong sự hình thành và lan truyền sóng điện từ?",
+ intro:"Điện trường và từ trường không phải lúc nào cũng tồn tại độc lập. Sự biến thiên của điện trường và từ trường có mối liên hệ với nhau, tạo cơ sở cho mô hình sóng điện từ. Trong hành trình này, em khai thác học liệu để tìm hiểu mối liên hệ ấy và chuẩn bị hình vẽ mô tả sự hình thành, lan truyền sóng điện từ.",
+ indicators:["N1.1","N2.1","N3.3","N4.2"],
+ tasks:[
+  {title:"Tìm hiểu mối liên hệ giữa điện trường và từ trường biến thiên",desc:"Khai thác học liệu để làm rõ mối liên hệ giữa điện trường biến thiên và từ trường biến thiên trong mô hình điện từ trường.",steps:["Đọc hoặc xem học liệu giới thiệu điện từ trường.","Ghi lại mối liên hệ giữa điện trường biến thiên và từ trường biến thiên theo nội dung học liệu.","Tóm tắt mối liên hệ bằng sơ đồ hoặc các mệnh đề ngắn, bảo đảm không diễn giải vượt quá nội dung đã học."],output:"Sơ đồ khái quát mối liên hệ giữa điện trường biến thiên và từ trường biến thiên.",indicators:["N1.1","N2.1","N3.3"],resources:[["Tìm học liệu về điện từ trường","https://www.google.com/search?q=%C4%91i%E1%BB%87n+t%E1%BB%AB+tr%C6%B0%E1%BB%9Dng+V%E1%BA%ADt+l%C3%AD+12"],["Tìm video mô hình sóng điện từ","https://www.youtube.com/results?search_query=m%C3%B4+h%C3%ACnh+s%C3%B3ng+%C4%91i%E1%BB%87n+t%E1%BB%AB"]]},
+  {title:"Khám phá mô hình hình thành và lan truyền sóng điện từ",desc:"Tìm hiểu mô hình sóng điện từ, mối liên hệ giữa các vectơ điện trường, từ trường và phương truyền sóng.",steps:["Quan sát hình vẽ hoặc video mô tả sóng điện từ.","Nhận diện vectơ điện trường, vectơ từ trường và phương truyền sóng trong mô hình.","Phân tích mối quan hệ phương và chiều giữa các vectơ theo hình minh họa, ghi lại cách xác định chúng.","Mô tả khái quát sự lan truyền của sóng điện từ theo học liệu."],output:"Hình vẽ mô tả sự hình thành và lan truyền sóng điện từ, có chú thích vectơ điện trường, vectơ từ trường và phương truyền sóng.",indicators:["N2.1","N3.3","N4.2"],resources:[["Tìm hình mô hình sóng điện từ","https://www.google.com/search?tbm=isch&q=m%C3%B4+h%C3%ACnh+s%C3%B3ng+%C4%91i%E1%BB%87n+t%E1%BB%AB+vect%C6%A1+E+B+ph%C6%B0%C6%A1ng+truy%E1%BB%81n"],["Tra cứu sóng điện từ","https://www.google.com/search?q=m%C3%B4+h%C3%ACnh+s%C3%B3ng+%C4%91i%E1%BB%87n+t%E1%BB%AB+V%E1%BA%ADt+l%C3%AD+12"]]},
+  {title:"Kiểm tra và hoàn thiện mô hình biểu diễn",desc:"Đối chiếu hình vẽ với nội dung học liệu, kiểm tra cách chú thích các vectơ và phương truyền sóng.",steps:["Đối chiếu hình vẽ với sơ đồ hoặc mô hình trong nguồn học liệu.","Kiểm tra các chú thích, phương và chiều của các vectơ đã biểu diễn.","Điều chỉnh hình vẽ nếu có điểm chưa phù hợp; ghi chú những nội dung cần trao đổi thêm trên lớp."],output:"Hình vẽ hoàn chỉnh kèm phần chú thích và dự đoán về phương của vectơ điện trường, vectơ từ trường và phương truyền sóng điện từ.",indicators:["N3.3","N4.2"],resources:[["Tra cứu cách biểu diễn các vectơ trong sóng điện từ","https://www.google.com/search?q=vect%C6%A1+%C4%91i%E1%BB%87n+tr%C6%B0%E1%BB%9Dng+vect%C6%A1+t%E1%BB%AB+tr%C6%B0%E1%BB%9Dng+vu%C3%B4ng+g%C3%B3c+s%C3%B3ng+%C4%91i%E1%BB%87n+t%E1%BB%AB"]]}
+ ],
+ evaluation:["Sơ đồ thể hiện đúng mối liên hệ giữa điện trường biến thiên và từ trường biến thiên theo học liệu.","Hình vẽ có chú thích rõ ràng các vectơ và phương truyền sóng.","Cách biểu diễn phù hợp với mô hình sóng điện từ và có thể giải thích được."],
+ conclusion:"Sơ đồ và hình vẽ là cơ sở để em phân tích mô hình, trao đổi về mối liên hệ giữa các vectơ điện trường, từ trường và phương truyền sóng trong giờ học."
+}
+];
+
+
+const rubrics = {
+ "tu-truong": [
+  {code:"N1.1",name:"Phân tích tình huống để phát hiện vấn đề",levels:[
+   "Phân tích đầy đủ các biểu hiện tương tác giữa nam châm với nam châm và giữa nam châm với dòng điện; nhận ra điểm chung về tác dụng từ và xác định chính xác vấn đề cần tìm hiểu là sự tồn tại, biểu hiện của từ trường.",
+   "Phân tích được các biểu hiện tương tác từ chủ yếu và xác định đúng vấn đề cần tìm hiểu, nhưng chưa làm rõ một số đặc điểm hoặc mối liên hệ giữa các hiện tượng.",
+   "Nhận ra hiện tượng tương tác từ nhưng phân tích còn sơ lược; xác định vấn đề chưa rõ trọng tâm hoặc còn nhầm lẫn về biểu hiện tương tác từ.",
+   "Không phân tích được tình huống hoặc không xác định được vấn đề cần tìm hiểu; nhận định không phù hợp với hiện tượng quan sát."]},
+  {code:"N1.3",name:"Diễn đạt vấn đề hoặc câu hỏi cần giải quyết",levels:[
+   "Diễn đạt rõ ràng, chính xác vấn đề cần tìm hiểu; đặt câu hỏi định hướng phù hợp, tập trung vào bản chất của từ trường và cách nhận biết sự tồn tại của từ trường.",
+   "Diễn đạt đúng vấn đề và đặt được câu hỏi định hướng phù hợp, nhưng câu hỏi chưa làm rõ đầy đủ nội dung cần tìm hiểu.",
+   "Nêu được vấn đề hoặc câu hỏi liên quan đến từ trường nhưng còn chung chung, chưa thể hiện rõ yêu cầu cần giải quyết.",
+   "Không diễn đạt được vấn đề hoặc câu hỏi cần giải quyết; câu hỏi đưa ra không phù hợp với tình huống."]},
+  {code:"N3.2",name:"Sử dụng công cụ, thí nghiệm hoặc học liệu để thu thập thông tin",levels:[
+   "Chủ động lựa chọn và sử dụng phù hợp học liệu số, nam châm, kim nam châm và mạt sắt; thực hiện đúng thao tác quan sát, thí nghiệm và thu thập đầy đủ thông tin về biểu hiện, chiều, hình dạng đường sức từ.",
+   "Sử dụng được học liệu và dụng cụ phù hợp; thực hiện được hoạt động và thu thập phần lớn thông tin cần thiết, chỉ còn thiếu sót nhỏ trong thao tác hoặc ghi chép.",
+   "Sử dụng học liệu hoặc dụng cụ khi có hướng dẫn; việc quan sát, thực hiện và ghi nhận kết quả còn thiếu sót hoặc chưa đầy đủ.",
+   "Không lựa chọn hoặc sử dụng được học liệu, dụng cụ phù hợp; không thu thập được thông tin đáp ứng yêu cầu nhiệm vụ."]},
+  {code:"N3.3",name:"Xử lí thông tin, dữ liệu để tìm ra kết quả",levels:[
+   "Phân tích, đối chiếu chính xác thông tin từ học liệu và thí nghiệm; biểu diễn đúng hình dạng, chiều đường sức từ và rút ra nhận xét có căn cứ về đặc điểm của từ trường.",
+   "Xử lí được phần lớn thông tin và biểu diễn đường sức từ tương đối chính xác; rút ra nhận xét phù hợp nhưng còn một vài thiếu sót nhỏ.",
+   "Xử lí được một phần thông tin, bước đầu biểu diễn đường sức từ nhưng còn sai sót về hình dạng, chiều hoặc nhận xét; cần hỗ trợ để hoàn thiện.",
+   "Không xử lí được thông tin cần thiết hoặc biểu diễn đường sức từ sai lệch cơ bản; không rút ra được kết quả phù hợp từ dữ liệu đã thu thập."]},
+  {code:"N4.2",name:"Đánh giá tính hợp lí về mặt vật lí của kết quả",levels:[
+   "Kiểm tra và giải thích được tính hợp lí về mặt vật lí; đối chiếu hình dạng, chiều đường sức từ với kiến thức đã tìm hiểu và kết quả thí nghiệm; phát hiện, giải thích được điểm chưa phù hợp nếu có.",
+   "Kiểm tra được các đặc điểm vật lí chủ yếu; nhận xét được sự phù hợp giữa hình biểu diễn với kiến thức và kết quả thí nghiệm nhưng còn bỏ sót chi tiết nhỏ.",
+   "Có kiểm tra tính hợp lí nhưng nhận xét còn chung chung; chưa đối chiếu đầy đủ hình dạng, chiều đường sức từ với kiến thức hoặc kết quả thí nghiệm.",
+   "Không kiểm tra tính hợp lí về mặt vật lí hoặc chấp nhận kết quả có sai sót cơ bản mà không phát hiện được."]}
+ ],
+ "luc-tu": [
+  {code:"N1.1",name:"Phân tích tình huống để phát hiện vấn đề",levels:[
+   "Phân tích đầy đủ hiện tượng dây dẫn mang dòng điện đặt trong từ trường; xác định được vấn đề cần tìm hiểu về phương, chiều và độ lớn lực từ.",
+   "Phân tích được hiện tượng và xác định đúng vấn đề cần tìm hiểu nhưng chưa làm rõ một số khía cạnh.",
+   "Nhận biết được hiện tượng nhưng phân tích còn sơ lược; xác định vấn đề chưa rõ ràng.",
+   "Không phân tích được hiện tượng hoặc xác định vấn đề không phù hợp."]},
+  {code:"N2.1",name:"Huy động kiến thức, kĩ năng và kinh nghiệm vật lí để đề xuất phương án",levels:[
+   "Vận dụng chính xác kiến thức về lực từ, cảm ứng từ và các đại lượng liên quan để đề xuất giả thuyết, phương án khảo sát hoặc đo cảm ứng từ có cơ sở khoa học.",
+   "Vận dụng được kiến thức để đề xuất phương án phù hợp nhưng giải thích cơ sở khoa học chưa đầy đủ.",
+   "Đề xuất được phương án nhưng còn thiếu căn cứ vật lí hoặc chưa xác định rõ mối liên hệ giữa các đại lượng.",
+   "Không đề xuất được giả thuyết hoặc phương án phù hợp."]},
+  {code:"N2.2",name:"Phân tích ưu điểm, hạn chế và lựa chọn giải pháp",levels:[
+   "Phân tích được ưu điểm, hạn chế của phương án đo cảm ứng từ theo tính khả thi, độ chính xác và điều kiện dụng cụ; lựa chọn và giải thích được phương án phù hợp.",
+   "Phân tích được một số ưu điểm, hạn chế và lựa chọn được phương án phù hợp nhưng giải thích chưa đầy đủ.",
+   "Có lựa chọn phương án nhưng việc phân tích ưu điểm, hạn chế còn sơ lược hoặc thiếu căn cứ.",
+   "Không phân tích được các phương án hoặc lựa chọn phương án không phù hợp."]},
+  {code:"N3.1",name:"Lập kế hoạch và xác định trình tự thực hiện giải pháp",levels:[
+   "Xây dựng được quy trình đo cảm ứng từ đầy đủ, logic; xác định rõ dụng cụ, đại lượng cần đo và trình tự thực hiện.",
+   "Xây dựng được quy trình tương đối đầy đủ, trình tự hợp lí nhưng còn thiếu một số nội dung.",
+   "Xác định được một số bước thực hiện nhưng trình tự chưa rõ hoặc còn thiếu nhiều nội dung cần thiết.",
+   "Không xây dựng được quy trình hoặc quy trình không thể thực hiện."]},
+  {code:"N3.2",name:"Sử dụng công cụ và thu thập dữ liệu",levels:[
+   "Sử dụng thành thạo, đúng quy trình các dụng cụ thí nghiệm; chủ động thu thập, ghi chép đầy đủ và chính xác dữ liệu cần thiết.",
+   "Sử dụng được dụng cụ và thu thập dữ liệu tương đối đầy đủ nhưng còn một vài sai sót nhỏ.",
+   "Sử dụng dụng cụ còn lúng túng; dữ liệu thu thập chưa đầy đủ hoặc cần sự hỗ trợ thường xuyên.",
+   "Không sử dụng được dụng cụ hoặc không thu thập được dữ liệu phù hợp."]},
+  {code:"N3.3",name:"Xử lí thông tin, dữ liệu để tìm ra kết quả",levels:[
+   "Xử lí chính xác số liệu thí nghiệm; xác định đúng lực từ từ độ thay đổi số chỉ của cân và tính được cảm ứng từ theo biểu thức phù hợp.",
+   "Xử lí được số liệu và xác định được kết quả nhưng còn sai sót nhỏ trong tính toán hoặc trình bày.",
+   "Thực hiện được một phần quá trình xử lí nhưng còn sai sót về công thức, đơn vị hoặc cách xác định kết quả.",
+   "Không xử lí được dữ liệu hoặc kết quả tính toán không có cơ sở."]},
+  {code:"N4.1",name:"Kiểm tra, đối chiếu kết quả với mục tiêu hoặc giả thuyết ban đầu",levels:[
+   "Chủ động đối chiếu kết quả thí nghiệm với dự đoán ban đầu; chỉ ra mức độ phù hợp và dùng dữ liệu để giải thích sự phù hợp hoặc khác biệt.",
+   "Có đối chiếu kết quả với dự đoán nhưng giải thích chưa đầy đủ.",
+   "Có nhận xét về kết quả nhưng chưa đối chiếu rõ ràng với dự đoán hoặc mục tiêu ban đầu.",
+   "Không đối chiếu kết quả với dự đoán hoặc mục tiêu ban đầu."]},
+  {code:"N4.2",name:"Đánh giá tính hợp lí về mặt vật lí của kết quả",levels:[
+   "Kiểm tra tính hợp lí của kết quả qua công thức, đơn vị, điều kiện thí nghiệm và mối quan hệ giữa các đại lượng; giải thích kết quả dựa trên kiến thức vật lí.",
+   "Đánh giá được tính hợp lí của kết quả nhưng chưa xem xét đầy đủ các điều kiện hoặc còn thiếu một phần giải thích.",
+   "Có nhận xét về kết quả nhưng căn cứ đánh giá còn hạn chế hoặc chưa chính xác hoàn toàn.",
+   "Không đánh giá được tính hợp lí hoặc chấp nhận kết quả sai lệch mà không có nhận xét."]},
+  {code:"N4.3",name:"Nhận diện hạn chế, đề xuất điều chỉnh và mở rộng vấn đề",levels:[
+   "Xác định được nguyên nhân gây sai số hoặc hạn chế của phương án đo; đề xuất biện pháp điều chỉnh phù hợp và có cơ sở khoa học.",
+   "Nhận diện được một số hạn chế và đề xuất biện pháp điều chỉnh nhưng chưa giải thích đầy đủ.",
+   "Nhận diện được hạn chế nhưng biện pháp điều chỉnh còn chung chung hoặc chưa khả thi.",
+   "Không nhận diện được hạn chế hoặc không đề xuất được biện pháp điều chỉnh."]}
+ ]
+};
+
+const STORAGE_KEY="webquest_magnetic_field_progress_v1";
+let currentLesson=0;
+let progress=loadProgress();
+
+function loadProgress(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}catch(e){return {}}}
+function saveProgress(){localStorage.setItem(STORAGE_KEY,JSON.stringify(progress))}
+function lessonState(i){const l=lessons[i];if(!progress[l.id])progress[l.id]=[];return progress[l.id]}
+function isDone(i,j){return lessonState(i).includes(j)}
+function isUnlocked(i,j){return j===0||isDone(i,j-1)}
+function completedCount(i){return lessonState(i).filter(x=>x<lessons[i].tasks.length).length}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function renderCourses(){
+ const grid=document.getElementById("courseGrid");
+ grid.innerHTML=lessons.map((l,i)=>`<button class="course-card" onclick="openLesson(${i})">
+  <span class="course-number">${l.number}</span><h3>${esc(l.title)}</h3><p>${esc(l.short)}</p>
+  <span class="card-bottom"><span>${completedCount(i)}/${l.tasks.length} nhiệm vụ hoàn thành</span><span class="arrow">↗</span></span>
+ </button>`).join("");
+}
+function showOnly(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ window.scrollTo({top:0,behavior:"smooth"});
+ document.getElementById("mainNav").classList.remove("open");
+}
+function showHome(){showOnly("homePage");renderCourses()}
+function scrollToCourses(){showHome();setTimeout(()=>document.getElementById("courseSection").scrollIntoView({behavior:"smooth"}),80)}
+function showAbout(){showOnly("aboutPage")}
+function openLesson(i){currentLesson=i;renderLesson();showOnly("lessonPage")}
+function renderLesson(){
+ const l=lessons[currentLesson],done=completedCount(currentLesson);
+ document.getElementById("crumbTitle").textContent=l.title;
+ document.getElementById("lessonHeader").innerHTML=`<div class="lesson-hero">
+  <div class="lesson-top"><span class="lesson-kicker">WEBQUEST ${l.number} · VẬT LÍ 12</span><span class="meta-chip">${done}/${l.tasks.length} nhiệm vụ hoàn thành</span></div>
+  <h1>${esc(l.title)}</h1><p class="lead">${esc(l.short)}</p>
+  <div class="lesson-meta"><span class="meta-chip">${esc(l.knowledge)}</span><span class="meta-chip">Chuỗi nhiệm vụ tuần tự</span></div>
+ </div>`;
+ document.getElementById("introduction").innerHTML=`<div class="quest-intro">
+  <div class="component-label">01 · INTRODUCTION — GIỚI THIỆU VẤN ĐỀ</div>
+  <h2>Khởi động hành trình khám phá</h2><p>${esc(l.intro)}</p>
+  <div class="question-box"><small>Vấn đề học tập định hướng</small><strong>${esc(l.question)}</strong></div>
+ </div>`;
+ document.getElementById("tasks").innerHTML=l.tasks.map((t,j)=>{
+  const unlocked=isUnlocked(currentLesson,j),complete=isDone(currentLesson,j);
+  return `<article class="task-card ${unlocked?"":"locked"}" id="task-${j}">
+   <div class="task-head"><div class="task-index">${j+1}</div><div class="task-title"><div class="sub">Nhiệm vụ ${j+1} · ${complete?"Đã xác nhận hoàn thành":unlocked?"Đang mở":"Chưa mở"}</div><h3>${esc(t.title)}</h3></div></div>
+   <div class="task-body">
+    <p>${esc(t.desc)}</p>
+    <div class="task-block"><h4>Tiến trình thực hiện</h4><ul>${t.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>
+    <div class="task-block"><h4>Nguồn học liệu</h4><div class="resource-links">${t.resources.map(r=>`<a href="${r[1]}" target="_blank" rel="noopener noreferrer">${esc(r[0])} ↗</a>`).join("")}</div><p style="margin-top:8px;font-size:10px">Các liên kết tìm kiếm hỗ trợ định hướng khai thác học liệu; học sinh cần chọn lọc và đối chiếu thông tin với SGK, tài liệu học tập đáng tin cậy.</p></div>
+    <div class="task-block output"><h4>Sản phẩm cần hoàn thành</h4><p>${esc(t.output)}</p></div>
+    <div class="task-block"><h4>Năng lực thành tố được huy động</h4><div class="indicators">${t.indicators.map(x=>`<span>${x}</span>`).join("")}</div></div>
+    <div class="complete-row"><span class="lock-note">${unlocked?(complete?"Bạn đã xác nhận hoàn thành nhiệm vụ này.":"Hoàn thành sản phẩm trước khi chuyển sang nhiệm vụ tiếp theo."):"Hoàn thành nhiệm vụ trước để mở nội dung này."}</span>
+    <button class="complete-btn ${complete?"done":""}" ${unlocked?`onclick="toggleTask(${currentLesson},${j})"`:"disabled"}>${complete?"✓ Đã hoàn thành":"Đánh dấu hoàn thành"}</button></div>
+   </div>
+  </article>`;
+ }).join("");
+ const rubricItems=rubrics[l.id];
+ const levelNames=["Mức 4 · Tốt","Mức 3 · Khá","Mức 2 · Đạt","Mức 1 · Chưa đạt"];
+ document.getElementById("evaluation").innerHTML=`<section class="evaluation-panel">
+  <div class="component-label">05 · EVALUATION — TIÊU CHÍ ĐÁNH GIÁ</div><h3>Em sẽ được đánh giá như thế nào?</h3>
+  <p>Rubric dưới đây mô tả những biểu hiện tương ứng với từng mức độ. Em hãy đọc để hiểu yêu cầu, đối chiếu sản phẩm và điều chỉnh cách thực hiện nhiệm vụ. Giáo viên sẽ căn cứ vào sản phẩm và quá trình học tập để đánh giá; em không cần chọn mức hoặc tự nhập điểm trên website.</p>
+  <div class="rubric-intro"><strong>Cách đọc rubric:</strong> Mỗi tiêu chí có bốn mức mô tả từ Tốt đến Chưa đạt. Mức độ càng cao thể hiện sản phẩm và cách thực hiện càng đầy đủ, chính xác, có căn cứ và chủ động.</div>
+  <div class="rubric-legend">${levelNames.map((n,i)=>`<span class="rubric-level"><b>${n}</b></span>`).join("")}</div>
+  <div class="rubric-list">${rubricItems.map(item=>`<article class="rubric-item"><div class="rubric-item-head"><span class="rubric-code">${item.code}</span><strong>${esc(item.name)}</strong></div><div class="rubric-levels">${item.levels.map((v,i)=>`<div class="rubric-cell"><b>${levelNames[i]}</b><p>${esc(v)}</p></div>`).join("")}</div></article>`).join("")}</div>
+  <h3 style="margin-top:22px">Điểm cần chú ý khi hoàn thiện sản phẩm</h3>
+  <div class="eval-points">${l.evaluation.map(x=>`<div>✓ &nbsp;${esc(x)}</div>`).join("")}</div>
+ </section>`;
+ document.getElementById("conclusion").innerHTML=`<section class="conclusion-panel">
+  <div class="component-label">06 · CONCLUSION — KẾT LUẬN VÀ PHẢN TƯ</div><h3>Hoàn thiện hành trình</h3><p>${esc(l.conclusion)}</p>
+  <div class="reflection"><label for="reflection-${l.id}">Ghi lại điều em đã hiểu hoặc nội dung cần trao đổi thêm</label><textarea id="reflection-${l.id}" placeholder="Ghi chú cá nhân..."></textarea></div>
+ </section>`;
+ const nav=document.getElementById("stepNav");
+ nav.innerHTML=l.tasks.map((t,j)=>`<button class="${isDone(currentLesson,j)?"done":""} ${isUnlocked(currentLesson,j)&&!isDone(currentLesson,j)?"current":""}" ${isUnlocked(currentLesson,j)?`onclick="document.getElementById('task-${j}').scrollIntoView({behavior:'smooth',block:'start'})"`:"disabled"}><span class="step-dot">${isDone(currentLesson,j)?"✓":j+1}</span><span>Nhiệm vụ ${j+1}</span></button>`).join("");
+ document.getElementById("progressFill").style.width=(done/l.tasks.length*100)+"%";
+ document.getElementById("progressText").textContent=`${done}/${l.tasks.length} nhiệm vụ hoàn thành`;
+ const next=document.getElementById("nextLessonBtn");
+ next.textContent=currentLesson===lessons.length-1?"Trở về trang chủ →":"WebQuest tiếp theo →";
+}
+function toggleTask(i,j){
+ if(!isUnlocked(i,j))return;
+ const arr=lessonState(i),idx=arr.indexOf(j);
+ if(idx>=0){arr.splice(idx,1);arr.splice(j+1);}// nếu bỏ hoàn thành một nhiệm vụ, mở khóa các nhiệm vụ sau bị thu hồi
+ else arr.push(j);
+ saveProgress();renderLesson();renderCourses();
+}
+function goNextLesson(){if(currentLesson<lessons.length-1)openLesson(currentLesson+1);else showHome()}
+document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("mainNav").classList.toggle("open"));
+renderCourses();
+</script>
+</body>
+</html>
